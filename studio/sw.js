@@ -8,8 +8,8 @@
 // network-first so a deploy never serves an index pointing at deleted
 // bundles. Each deploy gets a new cache and the old one is deleted on
 // activate.
-const VERSION = "studio-3de685e6d213";
-const PRECACHE = ["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./apple-touch-icon.png","./calib/hlg-hevc.mp4","./calib/hlg-vp9.webm","./calib/pq-hevc.mp4","./calib/pq-vp9.webm","./calib/wide-hevc.mp4","./calib/wide-vp9.webm","./assets/analysis-worker-DEhOxTgT.js","./assets/analysis-worker-DdW72fU7.js","./assets/audio-override--OEIAZKq.js","./assets/bridge-BWJBuWfm.js","./assets/colour-Dd3oN6nX.js","./assets/dewarp-CyM_o6ru.js","./assets/dist-C1-5Ybmv.js","./assets/export-journal-Fd7XHtkz.js","./assets/frame-worker-Bf6wfUvw.js","./assets/id3-Cyj7hVdU.js","./assets/index-DwESnc_I.css","./assets/index-RZ9xtsFh.js","./assets/media-B-fpywlL.js","./assets/motion-DPNcRMGY.js","./assets/opfs-worker-ZrutHdOu.js","./assets/person-worker-PK8s94hj.js","./assets/quick-look-worker-kL9otzuy.js","./assets/rolldown-runtime-S-ySWqyJ.js","./assets/speakers-worker-i7rC8ZW3.js","./assets/videoframe-colorspace-CTPjUrsH.js","./assets/vision_bundle-CLaTQxtn.js","./assets/vision_bundle-DgfK8w8l.js","./assets/water-worker-OsPqJ7pm.js","./assets/web-DpZNgHmy.js"];
+const VERSION = "studio-8ffecc0e4d13";
+const PRECACHE = ["./","./index.html","./manifest.webmanifest","./icon.svg","./icon-192.png","./apple-touch-icon.png","./calib/hlg-hevc.mp4","./calib/hlg-vp9.webm","./calib/pq-hevc.mp4","./calib/pq-vp9.webm","./calib/wide-hevc.mp4","./calib/wide-vp9.webm","./assets/analysis-worker-DEhOxTgT.js","./assets/analysis-worker-DdW72fU7.js","./assets/audio-override--OEIAZKq.js","./assets/bridge-BVngRZFv.js","./assets/colour-BzHKrqFY.js","./assets/dewarp-DBNmjIae.js","./assets/dist-C1-5Ybmv.js","./assets/export-journal-CDT7xicr.js","./assets/frame-worker-Bf6wfUvw.js","./assets/id3-Cyj7hVdU.js","./assets/index-BayCRWTE.css","./assets/index-ewHsk_0n.js","./assets/media-r8dbg0uw.js","./assets/motion-DPNcRMGY.js","./assets/opfs-worker-ZrutHdOu.js","./assets/person-worker-PK8s94hj.js","./assets/quick-look-worker-kL9otzuy.js","./assets/rolldown-runtime-S-ySWqyJ.js","./assets/speakers-worker-i7rC8ZW3.js","./assets/videoframe-colorspace-CTPjUrsH.js","./assets/vision_bundle-CLaTQxtn.js","./assets/vision_bundle-DgfK8w8l.js","./assets/water-worker-OsPqJ7pm.js","./assets/web-DpZNgHmy.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -65,9 +65,6 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET" || !req.url.startsWith(self.location.origin)) return;
   if (req.mode === "navigate") setCoi(new URL(req.url).searchParams.get("coi") !== "0");
-  // Sample clip: let the browser stream it (range requests), don't cache it. Same-origin subresources need no
-  // isolation headers (only documents and workers do), so a pass-through is fine.
-  if (req.url.includes("/samples/")) return;
   // AI subject detection: the models (~33 MB) live in the app's own cache across deploys (seg/model.ts); the
   // onnxruntime-web WASM runtime (~22 MB) is a hashed asset, cached below like the bundles.
   if (req.url.includes("/seg/")) return;
